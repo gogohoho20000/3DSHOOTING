@@ -1,0 +1,404 @@
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #111518;
+  color: #f5f7f2;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  touch-action: none;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+#game,
+canvas {
+  width: 100%;
+  height: 100%;
+}
+
+canvas {
+  display: block;
+}
+
+#hud {
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  z-index: 3;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  pointer-events: none;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.72);
+}
+
+#hud strong {
+  display: block;
+  font-size: 18px;
+}
+
+#status {
+  display: block;
+  margin-top: 4px;
+  color: #c7e4ff;
+  font-size: 14px;
+}
+
+.hudButton {
+  min-width: 60px;
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 6px;
+  background: rgba(255, 111, 89, 0.92);
+  color: #fff;
+  font-weight: 800;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.stats {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.stats span {
+  min-width: 64px;
+  padding: 8px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 6px;
+  background: rgba(13, 18, 20, 0.68);
+  text-align: center;
+  backdrop-filter: blur(8px);
+}
+
+.panel {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  z-index: 5;
+  transform: translate(-50%, -50%);
+  width: min(340px, calc(100vw - 36px));
+  border-radius: 8px;
+  background: rgba(18, 25, 27, 0.9);
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(12px);
+}
+
+.panel {
+  padding: 22px;
+}
+
+.panel h1 {
+  margin: 0 0 16px;
+  font-size: 26px;
+}
+
+.panel p {
+  margin: 14px 0 0;
+  color: #cbd6d1;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.panel button,
+#startButton {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  padding: 15px 18px;
+  border: 0;
+  border-radius: 7px;
+  background: #f0cf69;
+  color: #172022;
+  font-size: 20px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+#startButton {
+  position: fixed;
+  left: 50%;
+  top: 72px;
+  z-index: 5;
+  transform: translateX(-50%);
+  width: min(340px, calc(100vw - 36px));
+  padding: 10px 14px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
+}
+
+#startButton small {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+#crosshair {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  z-index: 2;
+  width: 22px;
+  height: 22px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+#crosshair::before,
+#crosshair::after {
+  position: absolute;
+  background: #fff;
+  content: "";
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.65);
+}
+
+#crosshair::before {
+  left: 10px;
+  top: 0;
+  width: 2px;
+  height: 22px;
+}
+
+#crosshair::after {
+  left: 0;
+  top: 10px;
+  width: 22px;
+  height: 2px;
+}
+
+#hitFlash {
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.58) 0%, rgba(255, 255, 255, 0.12) 28%, rgba(255, 0, 0, 0) 58%),
+    rgba(255, 0, 0, 0.36);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 90ms ease-out;
+}
+
+#deathOverlay {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  z-index: 7;
+  transform: translate(-50%, -50%);
+  width: min(340px, calc(100vw - 40px));
+  padding: 24px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 8px;
+  background: rgba(120, 16, 20, 0.88);
+  color: #fff;
+  text-align: center;
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.48);
+  pointer-events: none;
+}
+
+#deathOverlay strong {
+  display: block;
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+#deathOverlay span {
+  font-size: 18px;
+}
+
+#deathCount {
+  display: inline-block;
+  min-width: 34px;
+  color: #ffe08a;
+  font-size: 30px;
+}
+
+#touchControls {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.pad {
+  position: absolute;
+  bottom: 28px;
+  width: 132px;
+  height: 132px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 50%;
+  background: rgba(16, 21, 22, 0.42);
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.pad span {
+  position: absolute;
+  left: 42px;
+  top: 42px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(240, 207, 105, 0.95);
+}
+
+#movePad {
+  left: 24px;
+}
+
+#lookPad {
+  right: 24px;
+}
+
+.look {
+  background: rgba(69, 96, 110, 0.36);
+}
+
+.roundButton {
+  position: absolute;
+  right: 178px;
+  bottom: 44px;
+  width: 76px;
+  height: 76px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(240, 207, 105, 0.94);
+  color: #172022;
+  font-weight: 900;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+
+.roundButton.fire {
+  right: 62px;
+  bottom: 184px;
+  width: 88px;
+  height: 88px;
+  background: #ff6f59;
+  color: #fff;
+}
+
+.roundButton.jump {
+  right: 262px;
+  bottom: 44px;
+  background: #9ee6a8;
+}
+
+.roundButton.fly {
+  right: 262px;
+  bottom: 128px;
+  background: #9dc8ff;
+}
+
+.roundButton.descend {
+  right: 348px;
+  bottom: 44px;
+  background: #d9b4ff;
+}
+
+.roundButton.magic {
+  right: 156px;
+  bottom: 132px;
+  background: #7a5cff;
+  color: #fff;
+}
+
+#feed {
+  position: fixed;
+  left: 16px;
+  bottom: 176px;
+  z-index: 3;
+  max-width: min(420px, calc(100vw - 32px));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: none;
+}
+
+#feed li {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: rgba(13, 18, 20, 0.72);
+  color: #f7f2dc;
+  font-size: 14px;
+}
+
+@media (max-width: 720px) {
+  #hud {
+    left: 10px;
+    right: 10px;
+  }
+
+  #hud strong {
+    font-size: 15px;
+  }
+
+  .stats span {
+    min-width: 54px;
+    padding: 7px 8px;
+    font-size: 13px;
+  }
+
+  .pad {
+    bottom: 18px;
+    width: 116px;
+    height: 116px;
+  }
+
+  .pad span {
+    left: 37px;
+    top: 37px;
+    width: 42px;
+    height: 42px;
+  }
+
+  #movePad {
+    left: 16px;
+  }
+
+  #lookPad {
+    right: 16px;
+  }
+
+  .roundButton {
+    right: 146px;
+    bottom: 36px;
+    width: 66px;
+    height: 66px;
+  }
+
+  .roundButton.fire {
+    right: 44px;
+    bottom: 152px;
+    width: 78px;
+    height: 78px;
+  }
+
+  .roundButton.jump {
+    right: 220px;
+    bottom: 36px;
+  }
+
+  .roundButton.fly {
+    right: 220px;
+    bottom: 108px;
+  }
+
+  .roundButton.descend {
+    right: 16px;
+    bottom: 244px;
+  }
+
+  .roundButton.magic {
+    right: 132px;
+    bottom: 116px;
+  }
+}

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <title>3D&#27085;&#25136;</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.164.1/build/three.module.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <main id="game">
+      <div id="hud">
+        <div>
+          <strong>3D&#27085;&#25136;</strong>
+          <span id="status">&#35531;&#36984;&#25799;&#36938;&#25138;&#27169;&#24335;</span>
+        </div>
+        <div class="stats">
+          <span>HP <b id="health">100</b></span>
+          <span>&#20998;&#25976; <b id="score">0</b></span>
+          <span>&#22312;&#32218; <b id="online">0</b></span>
+          <span>&#24392;&#31278; <b id="ammoType">&#24930;&#24392;</b></span>
+        </div>
+        <button id="exitButton" class="hudButton" type="button" hidden>&#36864;&#20986;</button>
+      </div>
+
+      <section id="modeMenu" class="panel">
+        <h1>&#36984;&#25799;&#27169;&#24335;</h1>
+        <button id="singleButton" type="button">&#21934;&#20154;&#28204;&#35430;&#27169;&#24335;</button>
+        <button id="multiButton" type="button">&#22810;&#20154;&#23565;&#25136;&#27169;&#24335;</button>
+        <p>&#25163;&#27231;&#21487;&#29992;&#34722;&#24149;&#25353;&#37397;&#25805;&#20316;&#65292;&#38651;&#33126;&#21487;&#29992; WASD&#12289;&#28369;&#40736;&#21644;&#24038;&#37749;&#12290;&#31354;&#30333;&#37749;&#36339;&#36493;&#65292;F &#20999;&#25563;&#39131;&#34892;&#12290;</p>
+      </section>
+
+      <button id="startButton" type="button" hidden>
+        &#38283;&#22987;&#25511;&#21046;
+        <small>&#38651;&#33126;&#26371;&#37782;&#23450;&#28369;&#40736;&#65292;&#25163;&#27231;&#21487;&#30452;&#25509;&#29992;&#34722;&#24149;&#25353;&#37397;</small>
+      </button>
+
+      <div id="crosshair" aria-hidden="true"></div>
+      <div id="hitFlash" aria-hidden="true"></div>
+      <div id="deathOverlay" hidden>
+        <strong>&#20320;&#24050;&#27515;&#20129;</strong>
+        <span><b id="deathCount">10</b> &#31186;&#24460;&#37325;&#29983;</span>
+      </div>
+
+      <div id="touchControls" aria-label="screen controls">
+        <div id="movePad" class="pad">
+          <span></span>
+        </div>
+        <div id="lookPad" class="pad look">
+          <span></span>
+        </div>
+        <button id="ammoButton" class="roundButton" type="button">&#24930;&#24392;</button>
+        <button id="jumpButton" class="roundButton jump" type="button">&#36339;</button>
+        <button id="descendButton" class="roundButton descend" type="button">&#38477;</button>
+        <button id="flyButton" class="roundButton fly" type="button">&#39131;&#34892;</button>
+        <button id="magicButton" class="roundButton magic" type="button">&#39764;&#27861;</button>
+        <button id="fireButton" class="roundButton fire" type="button">&#23556;&#25802;</button>
+      </div>
+
+      <ol id="feed" aria-live="polite"></ol>
+    </main>
+
+    <script type="module" src="game.js"></script>
+  </body>
+</html>
